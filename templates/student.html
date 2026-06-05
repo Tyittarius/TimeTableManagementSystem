@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Student Timetable{% endblock %}
+
+{% block content %}
+<div class="student-hero mb-4">
+    <div>
+        <p class="text-primary fw-semibold mb-1">Student Dashboard</p>
+        <h1 class="h2 fw-bold mb-2">Weekly Class Timetable</h1>
+        <p class="text-muted mb-0">View the current Monday to Friday schedule across all six daily periods.</p>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        <div class="table-responsive timetable-wrap">
+            <table class="table table-bordered align-middle timetable-table student-table">
+                <thead>
+                    <tr>
+                        <th>Day</th>
+                        {% for period in periods %}
+                        <th>Period {{ period }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for day in days %}
+                    <tr>
+                        <th class="day-label">{{ day }}</th>
+                        {% for period in periods %}
+                        {% set slot = timetable[day][period] %}
+                        <td>
+                            {% if slot.subject_name %}
+                            <div class="student-slot" style="--subject-color: {{ slot.subject_color }}">
+                                <span class="subject-pill">{{ slot.subject_code }}</span>
+                                <strong>{{ slot.subject_name }}</strong>
+                            </div>
+                            {% else %}
+                            <span class="empty-slot">Free</span>
+                            {% endif %}
+                        </td>
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

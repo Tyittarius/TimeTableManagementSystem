@@ -1,0 +1,131 @@
+:root {
+    --page-bg: #f4f7fb;
+    --ink: #172033;
+    --muted: #667085;
+    --line: #dbe3ef;
+}
+
+body {
+    background: var(--page-bg);
+    color: var(--ink);
+    min-height: 100vh;
+}
+
+.navbar-brand {
+    letter-spacing: 0;
+}
+
+.flash-stack {
+    position: relative;
+    z-index: 10;
+}
+
+.card {
+    border-radius: 8px;
+}
+
+.stat-card {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+}
+
+.student-hero {
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    padding: 1.5rem;
+}
+
+.timetable-wrap {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+.timetable-table {
+    margin-bottom: 0;
+    min-width: 920px;
+}
+
+.timetable-table thead th {
+    background: #eef4ff;
+    color: #1d4ed8;
+    font-size: 0.88rem;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.timetable-table th,
+.timetable-table td {
+    border-color: var(--line);
+}
+
+.day-label {
+    background: #ffffff;
+    color: #344054;
+    min-width: 120px;
+    white-space: nowrap;
+}
+
+.slot-card {
+    align-items: flex-start;
+    display: flex;
+    flex-direction: column;
+    min-height: 108px;
+}
+
+.subject-pill {
+    background: var(--subject-color, #2563eb);
+    border-radius: 999px;
+    color: #ffffff;
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1;
+    padding: 0.4rem 0.55rem;
+}
+
+.slot-card .subject-name {
+    display: block;
+    font-weight: 700;
+    margin-top: 0.55rem;
+}
+
+.empty-slot {
+    color: var(--muted);
+    font-style: italic;
+}
+
+.student-table td {
+    height: 100px;
+}
+
+.student-slot {
+    border-left: 4px solid var(--subject-color, #2563eb);
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    min-height: 70px;
+    padding: 0.65rem;
+}
+
+.btn-group form {
+    display: inline-flex;
+}
+
+@media (max-width: 767.98px) {
+    main {
+        padding-top: 1rem;
+    }
+
+    .student-hero {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 1rem;
+    }
+
+    .card-body {
+        padding: 1rem;
+    }
+}
